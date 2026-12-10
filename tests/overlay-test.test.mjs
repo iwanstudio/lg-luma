@@ -128,7 +128,7 @@ function probe(
       timeout();
     },
     relaunch(apps) {
-      events.get('webOSRelaunch')({ detail: { version: 1, apps } });
+      keys.get('webOSRelaunch')({ detail: { version: 1, apps } });
     },
     key(keyCode) {
       keys.get('keydown')({ keyCode, preventDefault() {} });

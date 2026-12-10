@@ -141,12 +141,24 @@
       close();
     }
   });
-  window.addEventListener('webOSRelaunch', function (event) {
-    var value = launchParams(event);
-    if (value) render(value);
-    else focus(selected);
-    if (window.PalmSystem && window.PalmSystem.activate) window.PalmSystem.activate();
-  });
+  document.addEventListener(
+    'webOSLaunch',
+    function (event) {
+      var value = launchParams(event);
+      if (value) render(value);
+    },
+    true,
+  );
+  document.addEventListener(
+    'webOSRelaunch',
+    function (event) {
+      var value = launchParams(event);
+      if (value) render(value);
+      else focus(selected);
+      if (window.PalmSystem && window.PalmSystem.activate) window.PalmSystem.activate();
+    },
+    true,
+  );
   render(launchParams(null));
   if (window.PalmSystem && window.PalmSystem.stageReady) window.PalmSystem.stageReady();
 })();
