@@ -1,4 +1,5 @@
 mod app_artwork;
+mod app_bar;
 mod branding;
 mod bridge;
 mod diagnostics;
@@ -359,6 +360,11 @@ fn effects(
                     }
                 }
             }
+            Effect::AppBar => {
+                if !state.locked() {
+                    platform.open_app_bar(app_bar::payload(&state.preferences, &state.inventory));
+                }
+            }
             Effect::Quit => return false,
             Effect::Recent {
                 generation,
@@ -394,6 +400,17 @@ fn effects(
         }
     }
     true
+}
+
+fn show_full_home(window: &sdl2::video::Window, state: &mut State, platform: &Platform) {
+    eprintln!("Luma Home: full screen");
+    platform.dismiss_app_bar();
+    if !state.locked() {
+        state.open(0);
+    }
+    // SAFETY: called only by the SDL event thread while its window is alive.
+    unsafe { sdl2::sys::SDL_RaiseWindow(window.raw()) };
+    state.dirty = true;
 }
 
 fn script(
@@ -811,7 +828,8 @@ fn run() -> Result<(), String> {
                     .and_then(serde_json::Value::as_bool)
                     == Some(false);
                 let code = match message.get("event").and_then(serde_json::Value::as_str) {
-                    Some("relaunch") => 1,
+                    Some("relaunch") if app_bar::is_home_key(&message) => 1,
+                    Some("relaunch") => 3,
                     Some("close") => 2,
                     // Registration lost (e.g. sam restarted): quit, so sam starts Home afresh.
                     _ if refused => 2,
@@ -832,6 +850,7 @@ fn run() -> Result<(), String> {
         None
     };
     let mut press: Option<Press> = None;
+    let mut home_key = app_bar::HomeKey::default();
     let mut back_button = BackButton::default();
     let mut shortcut = ShortcutHold::default();
     let initial_nav = view::navigation(&assets, state.preferences.language);
@@ -854,6 +873,7 @@ fn run() -> Result<(), String> {
         options.time.unwrap_or_else(OffsetDateTime::now_utc),
     );
     while running {
+        let was_locked = state.locked();
         let now = options
             .time
             .unwrap_or_else(|| OffsetDateTime::now_utc().to_offset(local_offset));
@@ -932,6 +952,16 @@ fn run() -> Result<(), String> {
                         }
                     }
                 }
+                Response::AppBarOpened { generation, result } => {
+                    if platform.current_app_bar(generation)
+                        && let Err(error) = result
+                    {
+                        eprintln!("Luma app bar: {error}");
+                        show_full_home(&window, &mut state, &platform);
+                        visible = true;
+                        state.notify(state.preferences.language.t("appBarUnavailable"));
+                    }
+                }
                 Response::Recent {
                     generation,
                     command,
@@ -1002,11 +1032,14 @@ fn run() -> Result<(), String> {
             match event {
                 Event::Quit { .. } => running = false,
                 Event::User { type_, code, .. } if Some(type_) == lifecycle_event => {
-                    if code == 1 {
-                        // SAFETY: the window outlives the event loop.
-                        unsafe { sdl2::sys::SDL_RaiseWindow(window.raw()) };
+                    if code == 3
+                        || (code == 1
+                            && home_key.press(Instant::now(), state.locked())
+                                == app_bar::Action::FullHome)
+                    {
+                        home_key.cancel();
+                        show_full_home(&window, &mut state, &platform);
                         visible = true;
-                        state.dirty = true;
                         pending.push(Effect::Refresh);
                     } else if code == 2 {
                         running = false;
@@ -1367,6 +1400,22 @@ fn run() -> Result<(), String> {
             &weather_service,
             &bridge_service,
         );
+        if state.locked() && !was_locked {
+            home_key.cancel();
+            show_full_home(&window, &mut state, &platform);
+            visible = true;
+        }
+        if home_key.poll(Instant::now(), state.locked()) == app_bar::Action::Bar {
+            eprintln!("Luma Home: single press -> app bar");
+            running &= effects(
+                vec![Effect::AppBar],
+                &mut state,
+                &platform,
+                &preferences_path,
+                &weather_service,
+                &bridge_service,
+            );
+        }
         // SDL-webOS disables text input when its own panel is dismissed, even
         // if it did not forward a Back/Return key to the application.
         if text_active
@@ -1470,7 +1519,9 @@ fn run() -> Result<(), String> {
         // Block until input instead of polling at frame rate on idle screens.
         // VSync paces animation; holds, scripted checks and icons still being
         // decoded need short timed wakes.
-        let timeout = if !visible {
+        let timeout = if home_key.pending() {
+            8
+        } else if !visible {
             250
         } else if pill != target
             || pill_width != target_width

@@ -3,19 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, initial-scale=1" />
-    <title>Luma — test paska</title>
+    <title>Luma — pasek aplikacji</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main aria-label="Pasek aplikacji Luma">
-      <header><strong>Luma</strong><span>Test nakładki · Wstecz zamyka pasek</span></header>
-      <nav aria-label="Aplikacje">
-        <button data-app="netflix">Netflix</button>
-        <button data-app="youtube.leanback.v4">YouTube</button>
-        <button data-app="com.ecklf.luma">Pełny ekran Lumy</button>
-        <button id="close">Zamknij pasek</button>
-      </nav>
-      <p id="status" role="status">Obraz powyżej paska powinien pozostać widoczny.</p>
+      <header>
+        <strong>Luma</strong><span id="hint">Wstecz zamyka · Dwa szybkie Home: ekran główny</span>
+      </header>
+      <nav id="apps" aria-label="Aplikacje przypięte w Lumie"></nav>
+      <p id="status" role="status"></p>
     </main>
     <script src="overlay.js"></script>
   </body>

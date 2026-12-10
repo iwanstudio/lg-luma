@@ -285,10 +285,16 @@ pub fn scene_with_pill(
     if state.locked() {
         // Nothing behind the lock screen shows, so do not rebuild it every frame.
         if christmas {
+            out.image(
+                assets.path("wallpapers/christmas.jpg"),
+                Rect::new(0., 0., 1920., 1080.),
+                0.,
+                false,
+            );
             seasonal_view::snow(&mut out, state);
             seasonal_view::decorations(&mut out, state);
         }
-        lock_screen(&mut out, state);
+        lock_screen(&mut out, state, christmas);
         return out;
     }
     if christmas && state.preferences.christmas_wallpaper {
@@ -410,7 +416,7 @@ pub fn scene_with_pill(
             Overlay::Shortcut { id, .. } => shortcut_picker(&mut out, state, assets, id),
             Overlay::Keyboard => keyboard(&mut out, state, assets),
             Overlay::Camera { id } => camera_preview(&mut out, state, id),
-            Overlay::Lock => lock_screen(&mut out, state),
+            Overlay::Lock => lock_screen(&mut out, state, christmas),
             Overlay::SystemKeyboard | Overlay::Recents { .. } => {}
         }
         if let Some(opened) = state.panel_started {
@@ -979,7 +985,7 @@ fn lock_play(out: &mut Scene, seconds: f32) {
 }
 
 /// Full-screen parental lock: the reason, eight PIN dots and a button that asks the parents.
-fn lock_screen(out: &mut Scene, state: &State) {
+fn lock_screen(out: &mut Scene, state: &State, christmas: bool) {
     let language = state.preferences.language;
     let seconds = if state.preferences.reduced_motion {
         0.
@@ -988,7 +994,11 @@ fn lock_screen(out: &mut Scene, state: &State) {
             .lock_since
             .map_or(0., |since| since.elapsed().as_secs_f32())
     };
-    lock_play(out, seconds);
+    if christmas {
+        seasonal_view::bells(out, state);
+    } else {
+        lock_play(out, seconds);
+    }
     let panel = Rect::new(460., 190., 1000., 700.);
     out.shape(panel, 28., c(0x101318, 1.));
     out.border(panel, 28., 1., c(0xffffff, 0.12));

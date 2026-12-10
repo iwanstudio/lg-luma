@@ -69,3 +69,29 @@ pub(super) fn decorations(out: &mut Scene, state: &State) {
         );
     }
 }
+
+pub(super) fn bells(out: &mut Scene, state: &State) {
+    let seconds = seconds(state);
+    for index in 0..7 {
+        let x = 592. + index as f32 * 110.;
+        let y = 954. + (seconds * 1.1 + index as f32 * 0.6).sin() * 5.;
+        let gold = c(0xf1c66c, 1.);
+        out.border(Rect::new(x + 27., y - 10., 16., 16.), 8., 3., gold);
+        out.shape(Rect::new(x + 14., y, 42., 48.), 21., gold);
+        for step in 0..3 {
+            out.shape(
+                Rect::new(
+                    x + 11. - step as f32 * 5.,
+                    y + 32. + step as f32 * 8.,
+                    48. + step as f32 * 10.,
+                    12.,
+                ),
+                4.,
+                gold,
+            );
+        }
+        out.shape(Rect::new(x, y + 56., 70., 8.), 4., c(0xd79c3b, 1.));
+        out.shape(Rect::new(x + 30., y + 64., 10., 10.), 5., c(0xf8df9b, 1.));
+        out.shape(Rect::new(x + 23., y + 12., 6., 23.), 3., c(0xfff0c4, 0.55));
+    }
+}

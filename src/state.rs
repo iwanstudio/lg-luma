@@ -159,6 +159,7 @@ pub enum Effect {
     /// Refresh apps: read the inventory and every app icon again.
     Reload,
     Launch(String),
+    AppBar,
     Recent {
         generation: u64,
         command: crate::recents::Command,
@@ -2063,7 +2064,7 @@ impl State {
                     8 => {
                         self.preferences.christmas_wallpaper = !self.preferences.christmas_wallpaper
                     }
-                    9 => return vec![Effect::Launch("com.ecklf.luma.overlaytest".into())],
+                    9 => return vec![Effect::AppBar],
                     4 => {
                         self.subpage = Some(Subpage::Language);
                         self.focus = Target::Choice(self.preferences.language.index());

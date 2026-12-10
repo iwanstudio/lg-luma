@@ -1,10 +1,10 @@
 {
   "id": "com.ecklf.luma.overlaytest",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "vendor": "Luma",
   "type": "web",
   "main": "index.html",
-  "title": "Luma — test paska",
+  "title": "Luma — pasek aplikacji",
   "icon": "icon.png",
   "defaultWindowType": "overlay",
   "transparent": true,

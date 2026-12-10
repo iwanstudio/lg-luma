@@ -6,7 +6,15 @@ use crate::{
     model::{App, Input, Inventory, demo_inventory, valid_app_id},
 };
 use serde_json::{Value, json};
-use std::{collections::HashSet, sync::mpsc, thread};
+use std::{
+    collections::HashSet,
+    sync::{
+        Arc,
+        atomic::{AtomicU64, Ordering},
+        mpsc,
+    },
+    thread,
+};
 
 #[path = "platform-install.rs"]
 mod installation;
@@ -48,7 +56,7 @@ pub fn redirect_to_home() -> Result<bool, String> {
         thread::spawn(|| {
             call(
                 "luna://com.webos.applicationManager/launch",
-                json!({"id": HOME_ID}),
+                json!({"id": HOME_ID, "params": {"lumaFullHome": true}}),
             )
         })
         .join()
@@ -61,6 +69,11 @@ pub fn redirect_to_home() -> Result<bool, String> {
 pub enum Request {
     Refresh,
     Launch(String),
+    AppBar {
+        generation: u64,
+        params: Value,
+    },
+    DismissAppBar,
     SyncSplash(String),
     Recent {
         generation: u64,
@@ -70,6 +83,10 @@ pub enum Request {
 pub enum Response {
     Inventory(Result<(Inventory, Option<String>), String>),
     Launched(Result<(), String>),
+    AppBarOpened {
+        generation: u64,
+        result: Result<(), String>,
+    },
     Recent {
         generation: u64,
         command: crate::recents::Command,
@@ -82,12 +99,15 @@ pub struct Platform {
     pub receiver: mpsc::Receiver<Response>,
     pub webos: bool,
     splash_enabled: bool,
+    bar_generation: Arc<AtomicU64>,
 }
 
 impl Platform {
     pub fn new(webos: bool, splash_enabled: bool) -> Self {
         let (sender, requests) = mpsc::channel();
         let (responses, receiver) = mpsc::channel();
+        let bar_generation = Arc::new(AtomicU64::new(0));
+        let worker_bar_generation = Arc::clone(&bar_generation);
         thread::spawn(move || {
             let mut splash_background = None;
             let mut desktop_recents = if webos {
@@ -97,6 +117,31 @@ impl Platform {
             };
             while let Ok(request) = requests.recv() {
                 let response = match request {
+                    Request::AppBar { generation, params } => {
+                        if worker_bar_generation.load(Ordering::SeqCst) != generation {
+                            continue;
+                        }
+                        let result = if webos {
+                            call(
+                                "luna://com.webos.applicationManager/launch",
+                                json!({"id": crate::app_bar::APP_ID, "params": params}),
+                            )
+                            .map(|_| ())
+                        } else {
+                            Ok(())
+                        };
+                        Response::AppBarOpened { generation, result }
+                    }
+                    Request::DismissAppBar => {
+                        if webos {
+                            // Close only our companion, never the film underneath it.
+                            let _ = call(
+                                "luna://com.webos.applicationManager/closeByAppId",
+                                json!({"id": crate::app_bar::APP_ID}),
+                            );
+                        }
+                        continue;
+                    }
                     Request::Recent {
                         generation,
                         command,
@@ -169,7 +214,22 @@ impl Platform {
             receiver,
             webos,
             splash_enabled,
+            bar_generation,
         }
+    }
+
+    pub fn open_app_bar(&self, params: Value) {
+        let generation = self.bar_generation.fetch_add(1, Ordering::SeqCst) + 1;
+        self.send(Request::AppBar { generation, params });
+    }
+
+    pub fn current_app_bar(&self, generation: u64) -> bool {
+        self.bar_generation.load(Ordering::SeqCst) == generation
+    }
+
+    pub fn dismiss_app_bar(&self) {
+        self.bar_generation.fetch_add(1, Ordering::SeqCst);
+        self.send(Request::DismissAppBar);
     }
 
     pub fn send(&self, request: Request) {

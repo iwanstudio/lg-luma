@@ -1690,6 +1690,12 @@ fn christmas_lock_keeps_pin_controls_and_bounded_drawing() {
     let seasonal = scene(&state);
     assert!(seasonal.draw.len() > ordinary.draw.len());
     assert!(seasonal.draw.len() < 240);
+    assert!(seasonal.draw.iter().any(|draw| matches!(draw,
+        crate::renderer::Draw::Image(path, ..) if path.ends_with("wallpapers/christmas.jpg")
+    )));
+    assert!(!seasonal.draw.iter().any(|draw| matches!(draw,
+        crate::renderer::Draw::Shape(rect, ..) if rect.w == 76. && rect.h == 76.
+    )));
     assert_eq!(
         seasonal
             .controls

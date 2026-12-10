@@ -15,7 +15,7 @@ main {
   padding: 28px 36px 20px;
   border: 1px solid #53606a;
   border-radius: 24px;
-  background: rgba(15, 21, 28, 0.96);
+  background: rgba(15, 21, 28, 0.84);
 }
 header {
   display: flex;
@@ -32,14 +32,21 @@ header span {
 }
 nav {
   display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px;
+}
+nav::-webkit-scrollbar {
+  height: 0;
 }
 button {
-  flex: 1;
+  flex: 0 0 230px;
+  min-height: 100px;
   margin-right: 20px;
   padding: 25px 10px;
   border: 3px solid transparent;
   border-radius: 14px;
-  background: #293441;
+  background: rgba(41, 52, 65, 0.7);
   color: white;
   font:
     28px Arial,

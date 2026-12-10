@@ -2007,12 +2007,66 @@
     "pl": "Świąteczna tapeta w trybie świątecznym"
   },
   "overlayTest": {
-    "en": "Open overlay test (separate test package)",
-    "de": "Overlay-Test öffnen (separates Testpaket)",
-    "es": "Abrir prueba de superposición (paquete aparte)",
-    "zh": "打开叠加测试（需单独安装测试包）",
-    "pt": "Abrir teste de sobreposição (pacote separado)",
-    "it": "Apri test sovrapposizione (pacchetto separato)",
-    "pl": "Otwórz test nakładki (osobny pakiet testowy)"
+    "en": "Open pinned apps bar",
+    "de": "Leiste angehefteter Apps öffnen",
+    "es": "Abrir barra de aplicaciones fijadas",
+    "zh": "打开已固定应用栏",
+    "pt": "Abrir barra de apps fixados",
+    "it": "Apri barra delle app fissate",
+    "pl": "Otwórz pasek przypiętych aplikacji"
+  },
+  "appBarHint": {
+    "en": "Back closes · Double Home: main screen",
+    "pl": "Wstecz zamyka · Dwa szybkie Home: ekran główny",
+    "de": "Zurück schließt · Zweimal Home: Startbildschirm",
+    "es": "Atrás cierra · Doble Home: inicio",
+    "zh": "返回键关闭 · 连按两次 Home：主屏幕",
+    "pt": "Voltar fecha · Dois toques em Home: início",
+    "it": "Indietro chiude · Due pressioni Home: schermata principale"
+  },
+  "appBarFullHome": {
+    "en": "Full Luma Home",
+    "pl": "Pełny ekran Lumy",
+    "de": "Luma-Startbildschirm",
+    "es": "Inicio de Luma",
+    "zh": "Luma 主屏幕",
+    "pt": "Tela inicial da Luma",
+    "it": "Schermata principale Luma"
+  },
+  "appBarClose": {
+    "en": "Close bar",
+    "pl": "Zamknij pasek",
+    "de": "Leiste schließen",
+    "es": "Cerrar barra",
+    "zh": "关闭应用栏",
+    "pt": "Fechar barra",
+    "it": "Chiudi barra"
+  },
+  "appBarEmpty": {
+    "en": "No pinned apps. Choose them on Luma Home.",
+    "pl": "Brak przypiętych aplikacji. Wybierz je na ekranie głównym Lumy.",
+    "de": "Keine angehefteten Apps. Wähle sie auf dem Luma-Startbildschirm.",
+    "es": "No hay aplicaciones fijadas. Elígelas en el inicio de Luma.",
+    "zh": "没有已固定的应用。请在 Luma 主屏幕上选择。",
+    "pt": "Nenhum app fixado. Escolha na tela inicial da Luma.",
+    "it": "Nessuna app fissata. Sceglile nella schermata principale di Luma."
+  },
+  "appBarTimeout": {
+    "en": "TV did not respond. Try again or press Back.",
+    "pl": "Brak odpowiedzi telewizora. Spróbuj ponownie albo naciśnij Wstecz.",
+    "de": "Der Fernseher antwortet nicht. Erneut versuchen oder Zurück drücken.",
+    "es": "El televisor no responde. Reintenta o pulsa Atrás.",
+    "zh": "电视未响应。请重试或按返回键。",
+    "pt": "A TV não respondeu. Tente de novo ou pressione Voltar.",
+    "it": "La TV non risponde. Riprova o premi Indietro."
+  },
+  "appBarUnavailable": {
+    "en": "Could not open the app bar. Opening Luma Home.",
+    "pl": "Nie udało się otworzyć paska aplikacji. Otwieram ekran główny Lumy.",
+    "de": "Die App-Leiste konnte nicht geöffnet werden. Luma-Startbildschirm wird geöffnet.",
+    "es": "No se pudo abrir la barra. Abriendo el inicio de Luma.",
+    "zh": "无法打开应用栏。正在打开 Luma 主屏幕。",
+    "pt": "Não foi possível abrir a barra. Abrindo a tela inicial da Luma.",
+    "it": "Impossibile aprire la barra. Apertura della schermata principale di Luma."
   }
 }
