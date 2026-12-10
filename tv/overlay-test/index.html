@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, initial-scale=1" />
+    <title>Luma — test paska</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main aria-label="Pasek aplikacji Luma">
+      <header><strong>Luma</strong><span>Test nakładki · Wstecz zamyka pasek</span></header>
+      <nav aria-label="Aplikacje">
+        <button data-app="netflix">Netflix</button>
+        <button data-app="youtube.leanback.v4">YouTube</button>
+        <button data-app="com.ecklf.luma">Pełny ekran Lumy</button>
+        <button id="close">Zamknij pasek</button>
+      </nav>
+      <p id="status" role="status">Obraz powyżej paska powinien pozostać widoczny.</p>
+    </main>
+    <script src="overlay.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07131f"/><stop offset="1" stop-color="#224247"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#e1bf72" stop-opacity=".2"/><stop offset="1" stop-color="#e1bf72" stop-opacity="0"/></radialGradient>
+    <g id="fir"><path d="M0 0L-52 104H-30L-78 177H-45L-105 265H105L45 177H78L30 104H52Z" fill="#153d38"/><path d="M0 0L-52 104H-30L0 62L30 104H52ZM-43 131L-78 177H-45L0 146L45 177H78L43 131L0 107ZM-70 214L-105 265H-45L0 238L45 265H105L70 214L0 187Z" fill="#b0c9ca" opacity=".55"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1920V1080H0Z"/>
+  <ellipse cx="1560" cy="520" rx="490" ry="490" fill="url(#light)"/>
+  <g fill="#d5e0dc" opacity=".65"><circle cx="180" cy="160" r="2"/><circle cx="410" cy="240" r="1.5"/><circle cx="670" cy="130" r="2"/><circle cx="950" cy="290" r="1.5"/><circle cx="1220" cy="160" r="2"/><circle cx="1830" cy="190" r="1.5"/></g>
+  <path d="M0 820Q430 690 900 825T1920 765V1080H0Z" fill="#506e75"/>
+  <g opacity=".6"><use href="#fir" transform="translate(100 550) scale(.8)"/><use href="#fir" transform="translate(360 510)"/><use href="#fir" transform="translate(1220 560) scale(.8)"/><use href="#fir" transform="translate(1850 420) scale(1.3)"/></g>
+  <path d="M0 940Q550 795 1100 930T1920 850V1080H0Z" fill="#9ab4b8"/>
+  <use href="#fir" transform="translate(1570 255) scale(2.2)"/>
+  <g fill="none" stroke="#e9c47a" stroke-width="3" opacity=".75"><path d="M1510 430Q1570 466 1630 430M1475 550Q1570 600 1665 550M1430 700Q1570 760 1710 700"/></g>
+  <g fill="#ffdf99"><circle cx="1515" cy="433" r="5"/><circle cx="1570" cy="448" r="5"/><circle cx="1625" cy="433" r="5"/><circle cx="1480" cy="554" r="5"/><circle cx="1540" cy="574" r="5"/><circle cx="1600" cy="574" r="5"/><circle cx="1660" cy="554" r="5"/><circle cx="1435" cy="703" r="5"/><circle cx="1500" cy="726" r="5"/><circle cx="1570" cy="730" r="5"/><circle cx="1640" cy="726" r="5"/><circle cx="1705" cy="703" r="5"/><path d="M1570 227L1577 247L1598 247L1581 260L1587 280L1570 268L1553 280L1559 260L1542 247L1563 247Z"/></g>
+</svg>

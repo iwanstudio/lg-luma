@@ -1,6 +1,6 @@
 name: Fast IPK build
 
-# A quick test build for the fork: no apt packages, no tests, no desktop rendering.
+# A quick test build for the fork: unit checks and IPKs, without desktop rendering.
 # The full CI in ci.yml stays the gate before anything is merged or released.
 on:
   workflow_dispatch:
@@ -56,7 +56,12 @@ jobs:
           path: .build/toolchain
           key: webos-sdk-${{ hashFiles('tools/setup-webos-sdk.mjs') }}
       - name: Install font tools only
-        run: sudo apt-get install -y --no-install-recommends python3-fonttools woff2
+        run: sudo apt-get install -y --no-install-recommends python3-fonttools woff2 libsdl2-dev pkg-config
+      - name: Check native code and run unit tests
+        run: |
+          cargo check --offline --bin luma --tests || cargo check --locked --bin luma --tests
+          cargo test --locked --bin luma
+          node --test tests/overlay-test.test.mjs
       - name: Generate native assets
         run: pnpm assets
       - name: Set up the webOS SDK
@@ -66,6 +71,7 @@ jobs:
           export WEBOS_NDK="$GITHUB_WORKSPACE/.build/toolchain/arm-webos-linux-gnueabi_sdk-buildroot"
           pnpm build
           node tools/package.mjs
+          node tools/package-overlay.mjs
       - name: Upload the IPK
         uses: actions/upload-artifact@v7
         with:

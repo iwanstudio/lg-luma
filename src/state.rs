@@ -181,6 +181,7 @@ pub const KEYS: [&str; 40] = [
 ];
 
 pub struct State {
+    pub seasonal_since: Instant,
     pub page: Page,
     pub focus: Target,
     pub inventory: Inventory,
@@ -262,6 +263,7 @@ fn nearest_row(controls: &[Control], x: f32, tiles: bool) -> Option<Target> {
 impl State {
     pub fn new(preferences: Preferences) -> Self {
         Self {
+            seasonal_since: Instant::now(),
             page: Page::Home,
             focus: Target::Nav(0),
             inventory: Inventory::default(),
@@ -2057,6 +2059,11 @@ impl State {
                         return vec![];
                     }
                     2 => self.preferences.reduced_motion = !self.preferences.reduced_motion,
+                    7 => self.preferences.christmas = self.preferences.christmas.next(),
+                    8 => {
+                        self.preferences.christmas_wallpaper = !self.preferences.christmas_wallpaper
+                    }
+                    9 => return vec![Effect::Launch("com.ecklf.luma.overlaytest".into())],
                     4 => {
                         self.subpage = Some(Subpage::Language);
                         self.focus = Target::Choice(self.preferences.language.index());

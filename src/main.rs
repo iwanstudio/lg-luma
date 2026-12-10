@@ -15,6 +15,7 @@ mod renderer;
 #[path = "scroll-preview.rs"]
 mod scroll_preview;
 mod sdl_events;
+mod seasonal;
 mod state;
 mod storage;
 mod vector;
@@ -867,6 +868,15 @@ fn run() -> Result<(), String> {
             state.dirty = true;
         }
         state.tick();
+        // Seasonal effects only animate while visible. Hidden apps keep their idle wait.
+        let seasonal_animation = visible
+            && !state.preferences.reduced_motion
+            && state.preferences.christmas.active(now.date())
+            && (state.locked()
+                || (state.page == state::Page::Home
+                    && state.overlay.is_none()
+                    && !state.recents_open()));
+        state.dirty |= seasonal_animation;
         state.dirty |= assets.artwork.poll();
         while let Ok(response) = platform.receiver.try_recv() {
             match response {
@@ -1465,6 +1475,7 @@ fn run() -> Result<(), String> {
         } else if pill != target
             || pill_width != target_width
             || state.animating()
+            || seasonal_animation
             || options.profile_frames.is_some()
         {
             0

@@ -23,6 +23,8 @@ const RECENTS_BACKDROP_OPACITY: f32 = 0.86;
 
 #[path = "recents-view.rs"]
 mod recents_view;
+#[path = "seasonal-view.rs"]
+mod seasonal_view;
 
 pub struct Assets {
     pub root: PathBuf,
@@ -279,12 +281,24 @@ pub fn scene_with_pill(
     now: OffsetDateTime,
 ) -> Scene {
     let mut out = Scene::new();
+    let christmas = state.preferences.christmas.active(now.date());
     if state.locked() {
         // Nothing behind the lock screen shows, so do not rebuild it every frame.
+        if christmas {
+            seasonal_view::snow(&mut out, state);
+            seasonal_view::decorations(&mut out, state);
+        }
         lock_screen(&mut out, state);
         return out;
     }
-    if let Some((previous, start)) = &state.previous_background {
+    if christmas && state.preferences.christmas_wallpaper {
+        out.image(
+            assets.path("wallpapers/christmas.jpg"),
+            Rect::new(0., 0., 1920., 1080.),
+            0.,
+            false,
+        );
+    } else if let Some((previous, start)) = &state.previous_background {
         out.image(
             assets.path(format!("wallpapers/{previous}.jpg")),
             Rect::new(0., 0., 1920., 1080.),
@@ -306,6 +320,9 @@ pub fn scene_with_pill(
             0.,
             false,
         );
+    }
+    if christmas && state.page == Page::Home && state.overlay.is_none() && !state.recents_open() {
+        seasonal_view::snow(&mut out, state);
     }
     let content_start = out.draw.len();
     if state.recents_open() && state.recents.visibility == 1. {
@@ -2518,6 +2535,25 @@ fn settings(out: &mut Scene, state: &State, assets: &Assets) {
                     false,
                 ),
                 (4, "language", "language", Some(language.name()), true),
+                (
+                    7,
+                    "christmasMode",
+                    "motion",
+                    Some(language.t(state.preferences.christmas.label())),
+                    false,
+                ),
+                (
+                    8,
+                    "christmasWallpaper",
+                    "motion",
+                    Some(language.t(if state.preferences.christmas_wallpaper {
+                        "stateOn"
+                    } else {
+                        "stateOff"
+                    })),
+                    false,
+                ),
+                (9, "overlayTest", "motion", None, true),
                 (
                     6,
                     "greeting",

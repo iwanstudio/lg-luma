@@ -95,6 +95,8 @@ fn default_true() -> bool {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(default)]
 pub struct Preferences {
+    pub christmas: crate::seasonal::Mode,
+    pub christmas_wallpaper: bool,
     pub favorites: Option<Vec<String>>,
     pub hidden: Vec<String>,
     pub background: String,
@@ -133,6 +135,8 @@ pub struct Preferences {
 impl Default for Preferences {
     fn default() -> Self {
         Self {
+            christmas: crate::seasonal::Mode::Auto,
+            christmas_wallpaper: false,
             favorites: None,
             hidden: vec![],
             background: "dunes".into(),

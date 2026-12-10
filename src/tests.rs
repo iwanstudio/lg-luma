@@ -1675,8 +1675,70 @@ fn lock_animation_runs_every_frame_unless_motion_is_reduced() {
 
 #[test]
 fn lock_scene_is_small_because_the_page_behind_is_not_built() {
-    let state = locked_state();
+    let mut state = locked_state();
+    state.preferences.christmas = crate::seasonal::Mode::Off;
     assert!(scene(&state).draw.len() < 80);
+}
+
+#[test]
+fn christmas_lock_keeps_pin_controls_and_bounded_drawing() {
+    let mut state = locked_state();
+    state.preferences.christmas = crate::seasonal::Mode::Off;
+    let ordinary = scene(&state);
+    state.preferences.christmas = crate::seasonal::Mode::On;
+    state.preferences.reduced_motion = true;
+    let seasonal = scene(&state);
+    assert!(seasonal.draw.len() > ordinary.draw.len());
+    assert!(seasonal.draw.len() < 240);
+    assert_eq!(
+        seasonal
+            .controls
+            .iter()
+            .map(|c| &c.target)
+            .collect::<Vec<_>>(),
+        ordinary
+            .controls
+            .iter()
+            .map(|c| &c.target)
+            .collect::<Vec<_>>()
+    );
+    // Reduced motion freezes snow, ornaments and bulbs, not just the old toys.
+    let shapes = |scene: &view::Scene| {
+        scene
+            .draw
+            .iter()
+            .filter_map(|draw| {
+                if let crate::renderer::Draw::Shape(rect, radius, border, color) = draw {
+                    Some((rect.x, rect.y, rect.w, rect.h, *radius, *border, *color))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(shapes(&seasonal), shapes(&scene(&state)));
+}
+
+#[test]
+fn christmas_settings_save_without_overwriting_the_normal_wallpaper() {
+    let mut state = ready();
+    state.preferences.background = "forest".into();
+    state.preferences.christmas = crate::seasonal::Mode::Auto;
+    state.focus = Target::Setting(7);
+    assert_eq!(state.activate(), vec![Effect::Save]);
+    assert_eq!(state.preferences.christmas, crate::seasonal::Mode::On);
+    state.focus = Target::Setting(8);
+    assert_eq!(state.activate(), vec![Effect::Save]);
+    assert!(state.preferences.christmas_wallpaper);
+    assert_eq!(state.preferences.background, "forest");
+    let seasonal = scene(&state);
+    assert!(seasonal.draw.iter().any(|draw| matches!(
+        draw, crate::renderer::Draw::Image(path, ..) if path.ends_with("wallpapers/christmas.jpg")
+    )));
+    state.preferences.christmas = crate::seasonal::Mode::Off;
+    assert!(scene(&state).draw.iter().any(|draw| matches!(
+        draw, crate::renderer::Draw::Image(path, ..) if path.ends_with("wallpapers/forest.jpg")
+    )));
 }
 
 #[test]

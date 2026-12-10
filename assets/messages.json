@@ -1987,5 +1987,32 @@
     "pt": "Contem uma história em que vocês são os heróis.",
     "it": "Raccontatevi una storia in cui siete voi gli eroi.",
     "pl": "Opowiedzcie sobie historię, w której jesteście bohaterami."
+  },
+  "christmasMode": {
+    "en": "Christmas mode (Dec 1 – Feb 2)",
+    "de": "Weihnachtsmodus (1. Dez. – 2. Feb.)",
+    "es": "Modo navideño (1 dic. – 2 feb.)",
+    "zh": "圣诞模式（12月1日至2月2日）",
+    "pt": "Modo de Natal (1 dez. – 2 fev.)",
+    "it": "Modalità natalizia (1 dic. – 2 feb.)",
+    "pl": "Tryb świąteczny (1 grudnia – 2 lutego)"
+  },
+  "christmasWallpaper": {
+    "en": "Christmas wallpaper during Christmas mode",
+    "de": "Weihnachtshintergrund im Weihnachtsmodus",
+    "es": "Fondo navideño durante el modo navideño",
+    "zh": "圣诞模式使用圣诞壁纸",
+    "pt": "Papel de parede no modo de Natal",
+    "it": "Sfondo natalizio in modalità natalizia",
+    "pl": "Świąteczna tapeta w trybie świątecznym"
+  },
+  "overlayTest": {
+    "en": "Open overlay test (separate test package)",
+    "de": "Overlay-Test öffnen (separates Testpaket)",
+    "es": "Abrir prueba de superposición (paquete aparte)",
+    "zh": "打开叠加测试（需单独安装测试包）",
+    "pt": "Abrir teste de sobreposição (pacote separado)",
+    "it": "Apri test sovrapposizione (pacchetto separato)",
+    "pl": "Otwórz test nakładki (osobny pakiet testowy)"
   }
 }
