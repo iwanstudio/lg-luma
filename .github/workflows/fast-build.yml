@@ -28,7 +28,7 @@ concurrency:
 jobs:
   build:
     name: Cross-build the IPK
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 30
     env:
       # Test builds skip link-time optimisation. Release builds in ci.yml keep it.
