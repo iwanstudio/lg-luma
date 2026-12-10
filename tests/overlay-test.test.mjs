@@ -5,6 +5,16 @@ import test from 'node:test';
 
 const source = await fs.readFile(new URL('../tv/overlay-test/overlay.js', import.meta.url), 'utf8');
 
+test('overlay launch does not request a full-screen splash or spinner', async () => {
+  const manifest = JSON.parse(
+    await fs.readFile(new URL('../tv/overlay-test/appinfo.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(manifest.defaultWindowType, 'overlay');
+  assert.equal(manifest.transparent, true);
+  assert.equal(manifest.noSplashOnLaunch, true);
+  assert.equal(manifest.spinnerOnLaunch, false);
+});
+
 function probe() {
   const keys = new Map();
   const callbacks = new Map();

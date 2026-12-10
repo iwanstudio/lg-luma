@@ -18,11 +18,17 @@ synchronizacji dwóch plików preferences.json.
 
 ## Opcjonalna nakładka testowa
 
-Drugi pakiet to `com.ecklf.luma.overlaytest_0.1.0_all.ipk`.
+Drugi pakiet to `com.ecklf.luma.overlaytest_0.1.1_all.ipk`.
 Jest to mała aplikacja webowa sprawdzająca warstwę `overlay` i przezroczystość
 na webOS 5. Główna Luma pozostaje natywną aplikacją Rust/SDL.
 Pakiet nie zmienia mapowania Home ani autostartu. Dwukrotne Home nie jest
 jeszcze obsługiwane — najpierw potrzebne jest potwierdzenie działania warstwy.
+
+Wersja 0.1.0 na telewizorze pokazała pasek, ale Netflix opuszczał odtwarzanie:
+po szarym tle i czarnym ekranie wracało menu filmu. Wersja 0.1.1 wyłącza
+systemowy splash oraz spinner. Sprawdzamy hipotezę, że pełnoekranowa warstwa
+startowa przerywa film, zanim powstanie właściwe okno overlay. Działanie
+odtwarzania w tle nie jest jeszcze potwierdzone. Główna Luma pozostaje w wersji 2.9.0.
 
 Po instalacji obu pakietów można otworzyć nakładkę z ustawień Lumy.
 Aby sprawdzić ją nad filmem, uruchom Netflix albo YouTube, a następnie z SSH:

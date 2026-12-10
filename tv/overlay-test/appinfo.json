@@ -1,6 +1,6 @@
 {
   "id": "com.ecklf.luma.overlaytest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "vendor": "Luma",
   "type": "web",
   "main": "index.html",
@@ -8,6 +8,8 @@
   "icon": "icon.png",
   "defaultWindowType": "overlay",
   "transparent": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
   "resolution": "1920x1080",
   "disableBackHistoryAPI": true,
   "handlesRelaunch": true,

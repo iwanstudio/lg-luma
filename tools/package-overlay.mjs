@@ -5,6 +5,9 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
+const manifest = JSON.parse(
+  await fs.readFile(path.join(root, 'tv/overlay-test/appinfo.json'), 'utf8'),
+);
 const stage = path.join(root, '.build/overlay-test');
 const dist = path.join(root, 'dist');
 await fs.mkdir(dist, { recursive: true });
@@ -25,7 +28,7 @@ const packaged = spawnSync(
 );
 if (packaged.error) throw packaged.error;
 if (packaged.status !== 0) throw new Error('Overlay test packaging failed.');
-const filename = 'com.ecklf.luma.overlaytest_0.1.0_all.ipk';
+const filename = `${manifest.id}_${manifest.version}_all.ipk`;
 const bytes = await fs.readFile(path.join(dist, filename));
 const hash = createHash('sha256').update(bytes).digest('hex');
 await fs.appendFile(path.join(dist, 'sha256sums'), `${hash}  ${filename}\n`);
