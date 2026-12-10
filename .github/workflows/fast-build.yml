@@ -56,7 +56,10 @@ jobs:
           path: .build/toolchain
           key: webos-sdk-${{ hashFiles('tools/setup-webos-sdk.mjs') }}
       - name: Install font tools only
-        run: sudo apt-get install -y --no-install-recommends python3-fonttools woff2 libsdl2-dev pkg-config
+        run: |
+          apt_options=(-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+          sudo apt-get "${apt_options[@]}" update
+          sudo apt-get "${apt_options[@]}" install -y --no-install-recommends python3-fonttools woff2 libsdl2-dev pkg-config
       - name: Check native code and run unit tests
         run: |
           cargo check --offline --bin luma --tests || cargo check --locked --bin luma --tests
